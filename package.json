@@ -1,40 +1,49 @@
 {
-  "name": "n8n-nodes-byteplus",
-  "version": "0.1.0",
-  "description": "Custom n8n node for Byteplus Chat Completions API",
-  "keywords": [
-    "n8n-community-node-package",
-    "n8n",
-    "workflow",
-    "automation",
-    "byteplus",
-    "ai"
-  ],
-  "license": "MIT",
-  "author": "Didi Supriadi didi.supriadi.fsr@gmail.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/didisupriadifsr/n8n-nodes-byteplus.git"
-  },
-  "main": "dist/index.js",
-  "scripts": {
-    "build": "tsc",
-    "lint": "eslint . --ext .ts",
-    "format": "prettier --write ."
-  },
-  "files": [
-    "dist"
-  ],
-  "engines": {
-    "node": ">=16.0.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.0.0",
-    "@types/node": "^20.0.0",
-    "eslint": "^8.0.0",
-    "prettier": "^3.0.0"
-  },
-  "dependencies": {
-    "n8n-workflow": "^1.40.0"
-  }
+	"name": "n8n-nodes-byteplus",
+	"version": "0.1.0",
+	"description": "Custom n8n node for Byteplus Chat Completions API",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"workflow",
+		"automation",
+		"byteplus",
+		"ai"
+	],
+	"license": "MIT",
+	"author": "Didi Supriadi didi.supriadi.fsr@gmail.com",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/didisupriadifsr/n8n-nodes-byteplus.git"
+	},
+	"main": "dist/index.js",
+	"scripts": {
+		"build": "tsc",
+		"lint": "eslint . --ext .ts",
+		"format": "prettier --write ."
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/ByteplusApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Byteplus/Byteplus.node.js"
+		]
+	},
+	"engines": {
+		"node": ">=16.0.0"
+	},
+	"devDependencies": {
+		"typescript": "^5.0.0",
+		"@types/node": "^20.0.0",
+		"eslint": "^8.0.0",
+		"prettier": "^3.0.0"
+	},
+	"dependencies": {
+		"n8n-workflow": "^1.40.0"
+	}
 }
