@@ -104,19 +104,49 @@ export class Byteplus implements INodeType {
 
 					const credentials = await this.getCredentials('byteplusApi');
 
-					const response = await this.helpers.request.call(
-						this,
-						{
-							method: 'POST',
-							url: 'https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions',
-							headers: {
-								'Content-Type': 'application/json',
-								'Authorization': `Bearer ${credentials.apiKey}`,
+					// Debug: Check if API key exists
+					if (!credentials || !credentials.apiKey) {
+						throw new NodeOperationError(this.getNode(), 'API Key is missing or invalid. Please check your Byteplus API credentials.');
+					}
+
+					// Debug: Log the first few characters of the API key (for debugging)
+					const apiKey = credentials.apiKey as string;
+					const apiKeyPreview = apiKey.substring(0, 8) + '...';
+					console.log(`Using API Key: ${apiKeyPreview}`);
+
+					let response;
+					try {
+						// Try manual authentication first
+						response = await this.helpers.request.call(
+							this,
+							{
+								method: 'POST',
+								url: 'https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions',
+								headers: {
+									'Content-Type': 'application/json',
+									'Authorization': `Bearer ${apiKey}`,
+								},
+								body: requestBody,
+								json: true,
 							},
-							body: requestBody,
-							json: true,
-						},
-					);
+						);
+					} catch (error) {
+						// If manual auth fails, try with requestWithAuthentication
+						console.log('Manual auth failed, trying requestWithAuthentication...');
+						response = await this.helpers.requestWithAuthentication.call(
+							this,
+							'byteplusApi',
+							{
+								method: 'POST',
+								url: 'https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions',
+								headers: {
+									'Content-Type': 'application/json',
+								},
+								body: requestBody,
+								json: true,
+							},
+						);
+					}
 
 					returnData.push({
 						json: response,
