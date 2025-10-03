@@ -102,14 +102,16 @@ export class Byteplus implements INodeType {
 						],
 					};
 
-					const response = await this.helpers.requestWithAuthentication.call(
+					const credentials = await this.getCredentials('byteplusApi');
+
+					const response = await this.helpers.request.call(
 						this,
-						'byteplusApi',
 						{
 							method: 'POST',
 							url: 'https://ark.ap-southeast.bytepluses.com/api/v3/chat/completions',
 							headers: {
 								'Content-Type': 'application/json',
+								'Authorization': `Bearer ${credentials.apiKey}`,
 							},
 							body: requestBody,
 							json: true,
